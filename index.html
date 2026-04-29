@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Poster Semangat 16 Tahun | Latihan & Belajar</title>
+    <!-- Font modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0b0f;
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #eef5ff;
+        }
+
+        /* Kontainer utama poster */
+        .poster {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #0a0a0e;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 255, 255, 0.2), 0 0 0 1px rgba(0, 255, 255, 0.1);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.2s;
+        }
+
+        /* elemen neon */
+        .neon-text {
+            text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff;
+            color: #0ff;
+        }
+
+        .gold-neon {
+            text-shadow: 0 0 3px #f0b90b, 0 0 8px #f0b90b;
+            color: #f5cd5a;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #0ff, #f0b90b, #0ff, transparent);
+            margin: 1.5rem 0;
+        }
+
+        .judul-utama {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #0ff 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(0,255,255,0.3);
+        }
+
+        .subjudul {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+            color: #8e99b0;
+            margin-top: 0.25rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 1.2rem 0 1rem 0;
+            border-left: 5px solid #0ff;
+            padding-left: 1rem;
+            display: inline-block;
+        }
+
+        .grid-dua {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Tabel olahraga */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 1rem;
+            background: #0f0f14;
+            padding: 0.25rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        th, td {
+            padding: 0.75rem 0.5rem;
+            text-align: left;
+            border-bottom: 1px solid #22222a;
+        }
+
+        th {
+            color: #0ff;
+            font-weight: 600;
+            background: #13131a;
+        }
+
+        td {
+            color: #cdd9ff;
+        }
+
+        .hari-istirahat {
+            background: rgba(0, 255, 255, 0.05);
+        }
+
+        /* timeline belajar */
+        .timeline {
+            background: #0f0f14;
+            border-radius: 1.2rem;
+            padding: 0.2rem 0;
+            list-style: none;
+        }
+
+        .timeline li {
+            display: flex;
+            align-items: baseline;
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid #23232e;
+            font-size: 0.85rem;
+            gap: 1rem;
+        }
+
+        .waktu {
+            font-weight: 800;
+            min-width: 70px;
+            color: #0ff;
+            font-family: monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .aktivitas {
+            font-weight: 500;
+        }
+
+        .keterangan {
+            font-size: 0.7rem;
+            color: #8e99b0;
+            margin-left: auto;
+        }
+
+        /* grid rotasi mingguan */
+        .rotation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .card-hari {
+            background: #0f0f14;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            border-left: 3px solid #0ff;
+            transition: 0.1s;
+        }
+
+        .card-hari strong {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #f0b90b;
+        }
+
+        .card-hari p {
+            font-size: 0.7rem;
+            line-height: 1.4;
+            color: #b9c8ff;
+        }
+
+        /* footer motivasi */
+        .motivation {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .quote {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .quote span {
+            background: linear-gradient(135deg, #0ff, #f0b90b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .age-badge {
+            display: inline-block;
+            margin-top: 0.5rem;
+            background: #0ff10f20;
+            backdrop-filter: blur(2px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .poster {
+                padding: 1.2rem;
+            }
+            .judul-utama {
+                font-size: 1.5rem;
+            }
+            .quote {
+                font-size: 1.2rem;
+            }
+            th, td {
+                font-size: 0.7rem;
+                padding: 0.5rem 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="poster">
+    <!-- Header aura semangat -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;">
+        <div>
+            <div class="judul-utama">🔥 RONIN 16<br>PROTOCOL</div>
+            <div class="subjudul">bangun otot · maksimalkan tinggi · kuasai masa depan</div>
+        </div>
+        <div class="age-badge gold-neon">usia 16 · tanpa modal · konsisten penuh 24/7</div>
+    </div>
+    <hr>
+
+    <!-- BAGIAN 1: JADWAL LATIHAN FISIK -->
+    <div>
+        <div class="section-title">🏋️ JADWAL LATIHAN (rumah · dumbel 3-5kg)</div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr><th>Hari</th><th>Fokus</th><th>Latihan (3 set, 10-15 rep)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Senin</td><td>Upper Body + Peregangan</td><td>Push-up, Overhead press, Bicep curl, Tricep extension, Peregangan gantung</td></tr>
+                    <tr><td>Selasa</td><td>Lower Body + Lompat</td><td>Squat, Lunges, Calf raises, Squat jump, Glute bridge</td></tr>
+                    <tr class="hari-istirahat"><td>Rabu</td><td>Rest Day Aktif</td><td>Jalan kaki 30 menit, yoga 15 menit, peregangan ringan</td></tr>
+                    <tr><td>Kamis</td><td>Full Body</td><td>Push-up, Squat + dumbel, Dumbel row, Plank 30", Lunges</td></tr>
+                    <tr><td>Jumat</td><td>Kardio + tinggi badan</td><td>Lompat tali imitasi, Squat jump, High knees, peregangan total</td></tr>
+                    <tr><td>Sabtu</td><td>Upper+Lower ringan</td><td>Dumbel curl + squat (superset), Tricep ext + lunges, Plank, Cobra stretch</td></tr>
+                    <tr class="hari-istirahat"><td>Minggu</td><td>Rest Total</td><td>Tidur 8-10 jam, jemur pagi, nutrisi maksimal (kalsium + protein)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="font-size: 0.7rem; margin-top: 0.5rem; color:#8da3d0;">✨ tips tinggi badan: tidur wajib 8-9 jam, lompat & gantung rutin, jemur matahari sebelum jam 9 pagi</p>
+    </div>
+
+    <!-- BAGIAN 2: JADWAL HARIAN 24 JAM -->
+    <div style="margin-top: 2rem;">
+        <div class="section-title">⏳ RUTINITAS HARIAN (full day)</div>
+        <div class="grid-dua">
+            <!-- kiri: jadwal belajar -->
+            <div>
+                <ul class="timeline">
+                    <li><span class="waktu">05:00</span><span class="aktivitas">Bangun · shalat · jemur matahari 15 menit</span></li>
+                    <li><span class="waktu">05:30</span><span class="aktivitas">Olahraga (sesuai jadwal harian)</span></li>
+                    <li><span class="waktu">07:00</span><span class="aktivitas">Matematika Dasar (Khan Academy)</span></li>
+                    <li><span class="waktu">09:00</span><span class="aktivitas">Bahasa Inggris (Duolingo + grammar)</span></li>
+                    <li><span class="waktu">11:00</span><span class="aktivitas">Coding Python / AI (freeCodeCamp)</span></li>
+                    <li><span class="waktu">13:00</span><span class="aktivitas">Bisnis & uang (affiliate, jasa online)</span></li>
+                    <li><span class="waktu">15:00</span><span class="aktivitas">Psikologi + Agama Islam (kajian digital)</span></li>
+                    <li><span class="waktu">17:00</span><span class="aktivitas">Bahasa tambahan (Arab atau Jepang)</span></li>
+                    <li><span class="waktu">18:00</span><span class="aktivitas">Public speaking (latihan di cermin + rekam)</span></li>
+                    <li><span class="waktu">20:00</span><span class="aktivitas">Filsafat / Cara kerja mesin, uang, sistem dunia</span></li>
+                    <li><span class="waktu">22:00</span><span class="aktivitas">Tidur (WAJIB 8 jam, hormon pertumbuhan)</span></li>
+                </ul>
+            </div>
+            <!-- kanan: pesan singkat / ilmu tambahan -->
+            <div style="background: #0b0b11; border-radius: 1rem; padding: 1rem;">
+                <p style="color:#0ff; font-weight: 700;">📡 AKSES INTERNET SAJA</p>
+                <p style="font-size: 0.75rem; margin-top: 0.5rem;">Youtube: Veritasium, Yufid TV, freeCodeCamp, Sisi Terang, Indra Kenz (edukasi), Raditya Dika (psikologi populer).<br><br>
+                🧠 <strong>Prioritas tahun pertama:</strong> Matematika SD-SMP, Inggris, Python/AI dasar, bisnis online tanpa modal, public speaking. Sisanya nanti bertahap.<br><br>
+                🎯 Tidak perlu kuasai semua bahasa sekaligus. Fokus Arab (agama + peluang) atau Jepang (tech).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BAGIAN 3: ROTASI MINGGUAN (topik per hari) -->
+    <div style="margin-top: 2rem;">
+        <div class="section-title">🗓️ ROTASI MINGGUAN · MASTERY GRID</div>
+        <div class="rotation-grid">
+            <div class="card-hari"><strong>Senin</strong><p>📐 Matematika · 🇬🇧 Inggris · 💻 Coding · 💼 Bisnis</p></div>
+            <div class="card-hari"><strong>Selasa</strong><p>🧠 Psikologi · ☪️ Agama · 📖 Bahasa Arab · 🧠 Filsafat</p></div>
+            <div class="card-hari"><strong>Rabu</strong><p>🌌 Fisika/Astronomi · ⚙️ Cara kerja benda · 🎙️ Public speaking</p></div>
+            <div class="card-hari"><strong>Kamis</strong><p>📐 Matematika · 🤖 Coding AI · 💰 Investasi / Crypto (teori)</p></div>
+            <div class="card-hari"><strong>Jumat</strong><p>💸 Bisnis · 🇬🇧 Inggris · 🌐 Networking · 🕌 Agama (kajian)</p></div>
+            <div class="card-hari"><strong>Sabtu</strong><p>🔄 Review semua topik ringan & praktik coding mingguan</p></div>
+            <div class="card-hari"><strong>Minggu</strong><p>🧘 Istirahat belajar · dokumenter edukasi · rencana minggu depan</p></div>
+        </div>
+    </div>
+
+    <!-- MOTIVASI, AURA GELAP TAPI SEMANGAT -->
+    <div class="motivation">
+        <div class="quote">
+            <span>KONSISTEN > MOTIVASI</span>
+        </div>
+        <div style="margin: 0.5rem 0; font-size: 0.9rem;">
+            ⚡ 16 tahun · modal nol · waktu full · tekad baja ⚡
+        </div>
+        <div style="font-size: 0.7rem; letter-spacing: 1px; color: #6c7a9e;">
+            bangun fisik, bangun otak, bangun masa depan independen
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.6rem; background: #050508; display: inline-block; padding: 0.3rem 1rem; border-radius: 40px;">
+            #RoadToSuksesTanpaSekolahFormal #BelajarSepanjangHidup
+        </div>
+    </div>
+</div>
+</body>
+</html>
